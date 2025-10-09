@@ -1,0 +1,944 @@
+<html><head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://hm.baidu.com/hm.js?5c5d89e763c45b317d79325e8c4844d5"></script><script>
+        var _hmt = _hmt || [];
+        (function() {
+          var hm = document.createElement("script");
+          hm.src = "https://hm.baidu.com/hm.js?5c5d89e763c45b317d79325e8c4844d5";
+          var s = document.getElementsByTagName("script")[0]; 
+          s.parentNode.insertBefore(hm, s);
+        })();
+        </script>
+        
+    <title>物品记录 - 专业的个人资产管理工具</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            color: #333;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .hero-container {
+            display: flex;
+            min-height: calc(100vh - 60px);
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding-top: 60px;
+        }
+
+        .left-content {
+            flex: 1;
+            padding: 5%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .right-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5%;
+        }
+
+        .app-title {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 0 0 20px;
+        }
+
+        .subtitle {
+            font-size: 24px;
+            color: #666;
+            margin: 0 0 30px;
+            line-height: 1.4;
+        }
+
+        .app-description {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #666;
+            margin: 0 0 40px;
+            max-width: 600px;
+        }
+
+        .download-buttons {
+            display: flex;
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .download-btn {
+            background-color: #007AFF;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            transition: background-color 0.3s;
+        }
+
+        .download-btn.android {
+            background-color: #34A853;
+        }
+
+        .download-btn:hover {
+            background-color: #0056b3;
+        }
+
+        .download-btn.android:hover {
+            background-color: #2d8d47;
+        }
+
+        .mockup-image {
+            max-height: 80vh;
+            width: auto;
+            max-width: 90%;
+            object-fit: contain;
+        }
+
+        @media (max-width: 768px) {
+            .hero-container {
+                flex-direction: column;
+                padding-top: 60px;
+            }
+
+            .left-content {
+                padding: 30px 20px;
+                text-align: center;
+            }
+
+            .right-content {
+                padding: 20px;
+            }
+
+            .app-title {
+                font-size: 32px;
+            }
+
+            .subtitle {
+                font-size: 18px;
+            }
+
+            .download-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+
+            .download-btn {
+                width: 80%;
+                justify-content: center;
+                padding: 12px 0;
+            }
+        }
+
+        .nav-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background-color: rgba(255, 255, 255, 0.98);
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+        }
+
+        .nav-logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            margin-left: auto;
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-link {
+            color: #666;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: #007AFF;
+        }
+
+        .nav-link.active {
+            color: #007AFF;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .nav-bar {
+                padding: 0 15px;
+            }
+
+            .nav-logo {
+                font-size: 20px;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .nav-link {
+                font-size: 14px;
+            }
+        }
+
+        .product-section,
+        .marketing-section,
+        .about-section {
+            padding: 60px 5%;
+            min-height: auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 40px;
+            color: #333;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .feature-card {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 20px;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            color: #007AFF;
+            margin-bottom: 20px;
+        }
+
+        .feature-card p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #666;
+        }
+
+        .feature-icon {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #007AFF;
+        }
+
+        @media (max-width: 768px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+                padding: 0 10px;
+            }
+
+            .feature-card {
+                padding: 20px;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .about-section {
+            background: #f8f9fa;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .about-content {
+            width: 90%;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .about-text {
+            margin-bottom: 40px;
+            font-size: 18px;
+            line-height: 1.8;
+            color: #666;
+        }
+
+        .legal-links {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .legal-link {
+            color: #007AFF;
+            text-decoration: none;
+            font-size: 16px;
+            padding: 10px 20px;
+            border: 1px solid #007AFF;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+
+        .legal-link:hover {
+            background: #007AFF;
+            color: white;
+        }
+
+        /* 弹窗样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+        }
+
+        .modal-content {
+            position: relative;
+            background: white;
+            margin: 50px auto;
+            padding: 40px;
+            width: 80%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            border-radius: 20px;
+        }
+
+        .close-btn {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .about-section {
+                padding: 60px 20px;
+            }
+
+            .legal-links {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .modal-content {
+                width: 90%;
+                margin: 20px auto;
+                padding: 20px;
+            }
+        }
+
+        .marketing-section {
+            min-height: 100vh;
+            padding: 80px 60px;
+            background: linear-gradient(135deg, #fff 0%, #f0f2f5 100%);
+        }
+
+        .marketing-content {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .campaign-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            width: 300px;
+            transition: transform 0.3s;
+        }
+
+        .campaign-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .campaign-image {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .campaign-card h3 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .campaign-card p {
+            color: #666;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .campaign-date {
+            display: block;
+            color: #999;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .marketing-section {
+                padding: 60px 20px;
+            }
+
+            .campaign-card {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        .campaign-card.coming-soon {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border: 2px dashed #007AFF;
+            width: 90%;
+            max-width: 400px;
+            padding: 30px;
+        }
+
+        .campaign-card.coming-soon .campaign-image {
+            font-size: 64px;
+            margin-bottom: 30px;
+            animation: sparkle 2s infinite;
+        }
+
+        .campaign-card.coming-soon h3 {
+            font-size: 28px;
+            color: #007AFF;
+            margin-bottom: 20px;
+        }
+
+        .campaign-card.coming-soon p {
+            font-size: 18px;
+            color: #666;
+        }
+
+        @keyframes sparkle {
+            0% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.6;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .campaign-card.coming-soon {
+                padding: 20px;
+                margin: 0 15px;
+            }
+        }
+
+        @media (max-width: 320px) {
+            .app-title {
+                font-size: 28px;
+            }
+
+            .download-btn {
+                font-size: 16px;
+                padding: 10px 0;
+            }
+        }
+
+        .android-modal {
+            max-width: 500px;
+        }
+
+        .android-modal h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .android-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .android-version-btn {
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #333;
+            transition: all 0.3s;
+        }
+
+        .android-version-btn:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+        }
+
+        .version-desc {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .android-modal {
+                width: 90%;
+                margin: 20px auto;
+            }
+
+            .android-version-btn {
+                padding: 15px;
+            }
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 40px 20px;
+            margin-top: 60px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .footer-qr {
+            text-align: center;
+        }
+
+        .qr-code {
+            width: 150px;
+            height: 150px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .footer-qr p {
+            color: #666;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .footer-info {
+            text-align: center;
+        }
+
+        .icp a {
+            color: #999;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .icp a:hover {
+            color: #666;
+        }
+
+        .copyright {
+            color: #999;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .footer {
+                padding: 30px 15px;
+                margin-top: 40px;
+            }
+
+            .qr-code {
+                width: 120px;
+                height: 120px;
+            }
+        }
+    </style>
+    <style type="text/css">.wps_ai_link[data-v-5122f198] {
+        font-family: BlinkMacSystemFont, Microsoft YaHei, -apple-system, Source Han Sans CN, Inter, Helvetica Neue, Helvetica, Arial, sans-serif;
+        padding: 0;
+        min-width: unset;
+        min-height: unset;
+        position: fixed;
+        left: -100px;
+        top: -100px;
+        cursor: pointer;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        width: 0;
+        height: 26px;
+        border: 1px solid #dae4e0;
+        background: #fff;
+        overflow: hidden;
+        margin-left: 12px;
+        transition: translateX(100%) .5s ease;
+        z-index: 2147483647
+    }
+
+    .wps_ai_link .wps_ai_link_title[data-v-5122f198] {
+        margin-left: 4px;
+        color: #5f6368;
+        text-align: center;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 16px
+    }
+
+    .wps_ai_link[data-v-5122f198]:hover {
+        background: #f0f0f0
+    }
+
+    .wps_ai_link[data-v-5122f198]:active {
+        background: #dadada
+    }
+
+    .dark_skin[data-v-5122f198] {
+        border: 1px solid hsla(0, 0%, 100%, .5);
+        background: #3a3b3e
+    }
+
+    .dark_skin .wps_ai_link_title[data-v-5122f198] {
+        color: #fff
+    }
+
+    .dark_skin[data-v-5122f198]:hover {
+        background: #2d2e31
+    }
+
+    .dark_skin[data-v-5122f198]:active {
+        background: #353639
+    }</style>
+    <style type="text/css"></style>
+    <style type="text/css"></style>
+</head>
+<body inject_vt_svd="true">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="position: absolute; width: 0; height: 0" aria-hidden="true" id="__SVG_SPRITE_NODE__">
+    <symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" id="icon-FolderSimple">
+        <path d="M13.5 4.5H8.16699L6.43262 3.19971C6.25971 3.07056 6.0498 3.00054 5.83399 3H2.5C2.23486 3.00026 1.98066 3.1057 1.79318 3.29318C1.6057 3.48066 1.50026 3.73486 1.5 4V12.5C1.50026 12.7651 1.6057 13.0193 1.79318 13.2068C1.98066 13.3943 2.23486 13.4997 2.5 13.5H13.5557C13.806 13.4996 14.046 13.4 14.223 13.223C14.4 13.046 14.4996 12.806 14.5 12.5557V5.5C14.4997 5.23486 14.3943 4.98066 14.2068 4.79318C14.0193 4.6057 13.7651 4.50026 13.5 4.5Z"></path>
+    </symbol>
+    <symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" id="icon-add">
+        <path d="M16 8C16.5523 8 17 8.44771 17 9V15H23C23.5523 15 24 15.4477 24 16C24 16.5523 23.5523 17 23 17H17V23C17 23.5523 16.5523 24 16 24C15.4477 24 15 23.5523 15 23V17H9C8.44771 17 8 16.5523 8 16C8 15.4477 8.44771 15 9 15H15V9C15 8.44771 15.4477 8 16 8Z"></path>
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M32 16C32 24.8366 24.8366 32 16 32C7.16344 32 0 24.8366 0 16C0 7.16344 7.16344 0 16 0C24.8366 0 32 7.16344 32 16ZM30 16C30 23.732 23.732 30 16 30C8.26801 30 2 23.732 2 16C2 8.26801 8.26801 2 16 2C23.732 2 30 8.26801 30 16Z"></path>
+    </symbol>
+</svg>
+<nav class="nav-bar">
+    <a href="http://guiwuapp.cn/#home" class="nav-logo">物品记录</a>
+    <div class="nav-links">
+        <a href="http://guiwuapp.cn/#home" class="nav-link">首页</a>
+        <a href="http://guiwuapp.cn/#product" class="nav-link">产品介绍</a>
+        <a href="http://guiwuapp.cn/#marketing" class="nav-link">营销活动</a>
+        <a href="http://guiwuapp.cn/#about" class="nav-link">关于</a>
+    </div>
+</nav>
+
+<div id="home" class="hero-container">
+    <div class="left-content">
+        <h1 class="app-title">物品记录</h1>
+        <p class="subtitle">整理归纳，掌控每一件属于你的资产物品</p>
+        <p class="app-description">
+            物品记录是一款专注于个人资产管理的APP，让您轻松记录生活中的每一件物品。从日常用品到贵重财产，都能一键归类管理。
+        </p>
+        <div class="download-buttons">
+            <a href="https://apps.apple.com/cn/app/%E7%89%A9%E5%93%81%E8%AE%B0%E5%BD%95/id6753127989" class="download-btn">
+                iOS 下载
+            </a>
+        </div>
+    </div>
+    <div class="right-content">
+        <img src="tu/yangji.png" alt="归物 App 展示" class="mockup-image" data-extentions-extra-ocr-id="b25a42d6ffdaface6d4492c3b6159623">
+    </div>
+</div>
+
+<section id="product" class="product-section">
+    <h2 class="section-title">产品特色</h2>
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">📱</div>
+            <h3>一键录入</h3>
+            <p>简单直观的操作界面，让您轻松记录每一件物品。支持批量导入、扫描录入等多种便捷方式，省时省力。</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>资产统计</h3>
+            <p>智能数据分析，实时掌握资产总值。直观的图表展示资产分布，帮您更好地了解个人财务状况。</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🏷️</div>
+            <h3>分类标签</h3>
+            <p>灵活的分类系统，支持自定义标签。多维度归类整理，让物品管理更有条理，查找更便捷。</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🔒</div>
+            <h3>安全保障</h3>
+            <p>采用先进的加密技术，确保您的数据安全。支持云端备份，随时随地访问您的资产信息。</p>
+        </div>
+    </div>
+</section>
+
+<section id="marketing" class="marketing-section">
+    <h2 class="section-title">营销活动</h2>
+    <div class="marketing-content">
+        <div class="campaign-card coming-soon">
+            <div class="campaign-image">✨</div>
+            <h3>敬请期待...</h3>
+            <p>精彩活动即将开启</p>
+        </div>
+    </div>
+</section>
+
+<section id="about" class="about-section">
+    <h2 class="section-title">关于我们</h2>
+    <div class="about-content">
+        <div class="about-text">
+            <p>
+                物品记录是一款致力于帮助用户更好地管理个人资产的应用。我们的使命是通过简单易用的工具，让每个人都能轻松掌控自己的财物。</p>
+            <p>我们重视用户的每一份反馈，持续优化产品体验。如果您有任何建议，欢迎随时与我们联系。</p>
+        </div>
+        <div class="legal-links">
+            <a href="http://guiwuapp.cn/#" class="legal-link" onclick="showPrivacyPolicy()">隐私政策</a>
+            <a href="http://guiwuapp.cn/#" class="legal-link" onclick="showUserAgreement()">用户协议</a>
+        </div>
+    </div>
+</section>
+
+<div id="policyModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn">×</span>
+        <div id="modalContent"></div>
+    </div>
+</div>
+
+<!-- 修改 Android 弹窗内容 -->
+<div id="androidModal" class="modal" style="display: none;">
+    <div class="modal-content android-modal">
+        <span class="close-btn">×</span>
+        <h2>安卓版本下载</h2>
+        <div class="android-buttons">
+            <p style="text-align: center; color: #666; font-size: 16px; line-height: 1.6;">
+                安卓版本暂不提供下载。<br>
+                敬请期待！
+            </p>
+        </div>
+    </div>
+</div>
+
+
+<footer class="footer">
+    <div class="footer-content">
+
+        <div class="footer-info">
+            <p class="icp">
+                <!-- <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">
+                    粤ICP备2024307498号-3
+                </a> -->
+            </p>
+            <p class="copyright">© 2024 物品记录 版权所有</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // 显示隐私政策
+    function showPrivacyPolicy() {
+        const modal = document.getElementById('policyModal');
+        const modalContent = document.getElementById('modalContent');
+        modalContent.innerHTML = `
+                <h2>隐私政策</h2>
+                <p>感谢您使用我们的应用程序。本隐私政策旨在说明我们如何收集、使用、存储和保护您的个人信息，以及您对这些信息的权利和选择。</p>
+
+                <h3>1. 信息收集和使用</h3>
+                <p>我们的应用程序不会主动收集任何个人身份信息。在您使用本应用程序的过程中，我们可能会自动收集某些非个人身份信息（如设备类型、操作系统、使用时间等），这些信息仅用于优化用户体验和改善我们的服务。</p>
+
+                <h3>2. 信息存储</h3>
+                <p>我们会采取合理的技术和组织措施保护您的信息不被丢失、误用、未经授权的访问、披露或更改。我们会根据适用的法律法规，保存您的信息至为提供服务所必需的最短期限。</p>
+
+                <h3>3. 信息共享</h3>
+                <p>我们不会将您的个人信息分享给任何第三方，除非在以下情况中：（1）经过您的明确同意；（2）法律要求；（3）保护我们的合法权益，防止诈骗、滥用行为或其他违法活动。</p>
+
+                <h3>4. 用户权利</h3>
+                <p>您有权访问、更正或删除我们持有的您的个人信息。如果您希望行使这些权利，请通过Email (www.33339@qq.com) 联系我们。我们将在合理的时间范围内响应您的请求。</p>
+
+                <h3>5. 信息安全</h3>
+                <p>我们采取各种安全措施来确保您的个人信息的安全，但请注意，通过互联网传输数据的安全性不能得到绝对保证。我们建议您在提供个人信息时采取必要防护措施。</p>
+
+                <h3>6. 未成年人保护</h3>
+                <p>我们不针对儿童（18岁以下）提供服务或收集个人信息。如果我们发现我们在未经家长或监护人同意的情况下收集了未成年人的个人信息，我们将采取措施尽快删除该信息。</p>
+
+                <h3>7. 隐私政策的修改</h3>
+                <p>我们保留随时修改本隐私政策的权利。修改后的政策将发布在本应用程序中，并自发布之日起生效。建议您定期查看本隐私政策以了解任何更改。</p>
+
+                <h3>8. 法律合规</h3>
+                <p>我们承诺遵守相关的数据保护法律和法规，并将在法律要求的情况下披露您的个人信息。</p>
+
+                <p style="margin-top: 30px;">如对本协议有任何疑问，请联系我们：Email (258066526@qq.com)。</p>
+            `;
+        modal.style.display = 'block';
+    }
+
+    // 显示用户协议
+    function showUserAgreement() {
+        const modal = document.getElementById('policyModal');
+        const modalContent = document.getElementById('modalContent');
+        modalContent.innerHTML = `
+                <h2>用户协议</h2>
+                <p>欢迎您使用我们的应用程序。本用户协议（以下简称"协议"）是您（"用户"）与我们之间关于使用本应用程序及其相关服务（以下简称"服务"）的法律协议。在使用我们的服务之前，请仔细阅读本协议的所有条款和条件。如果您不同意本协议中的任何条款，请不要使用我们的服务。使用本服务即表示您同意本协议的所有条款。</p>
+
+                <h3>1. 服务内容</h3>
+                <p>本应用程序为用户提供特定的功能和服务，具体服务内容以本应用程序提供的实际服务为准。我们保留随时更新、修改、增加或中断任何服务的权利，而无需事先通知用户。</p>
+
+                <h3>2. 用户账户</h3>
+                <p>用户需要在本应用程序中注册一个账户才能使用部分功能。在注册过程中，用户应确保所提供的信息真实、准确、完整，并及时更新相关信息。用户应对其账户信息保密，不得向第三方泄露账户信息，因用户泄露账户信息所导致的任何损失由用户自行承担。</p>
+
+                <h3>3. 用户行为规范</h3>
+                <p>用户同意在使用本服务时遵守所有适用的法律法规，不得利用本服务进行任何违法、侵权、骚扰、欺诈、虚假宣传、垃圾信息传播等不当行为。用户不得干扰或试图干扰本应用程序的正常运行或其他用户的使用体验。</p>
+
+                <h3>4. 知识产权</h3>
+                <p>本应用程序及其内容（包括但不限于文字、图片、音频、视频、软件代码）均为我们或相关权利人所有，受版权、商标、专利等法律保护。未经我们的书面许可，用户不得复制、修改、传播、或以其他方式使用本应用程序的任何内容。</p>
+
+                <h3>5. 免责声明</h3>
+                <p>本应用程序按"现状"提供，我们不对服务的准确性、完整性、可靠性或适用性做出任何明示或暗示的担保。在任何情况下，我们均不对因使用或无法使用本服务而导致的任何直接、间接、附带、特殊或后果性损害承担责任。</p>
+
+                <h3>6. 隐私保护</h3>
+                <p>我们重视用户的隐私保护，并承诺按照相关法律法规保护用户的个人信息。具体内容请参见我们的隐私政策。</p>
+
+                <h3>7. 协议修改</h3>
+                <p>我们保留随时修改本协议的权利。修改后的协议将在本应用程序中公布，并于公布后立即生效。用户继续使用本服务即表示接受修订后的协议。</p>
+
+                <h3>8. 终止和中断</h3>
+                <p>我们有权在不事先通知的情况下，随时终止或中断用户对本应用程序的使用。如果用户违反本协议中的任何条款，我们有权立即终止用户的账户和服务使用权限。</p>
+
+                <h3>9. 适用法律和争议解决</h3>
+                <p>本协议受用户所在国家或地区的法律管辖。因本协议引起的或与本协议有关的任何争议，双方应首先友好协商解决；协商不成的，任何一方均可向有管辖权的法院提起诉讼。</p>
+
+                <p style="margin-top: 30px;">如对本协议有任何疑问，请联系我们：Email (258066526@qq.com)。</p>
+            `;
+        modal.style.display = 'block';
+    }
+
+    // 关闭弹窗
+    document.querySelector('.close-btn').onclick = function () {
+        document.getElementById('policyModal').style.display = 'none';
+    }
+
+    // 点击弹窗外部关闭
+    window.onclick = function (event) {
+        const modal = document.getElementById('policyModal');
+        if (event.target == modal) {
+            modal.style.display = 'none';
+        }
+    }
+
+    // 处理导航栏激活状态
+    document.addEventListener('scroll', function () {
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        let current = '';
+
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            if (pageYOffset >= sectionTop - 150) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href').substring(1) === current) {
+                link.classList.add('active');
+            }
+        });
+    });
+
+    // 显示安卓版本选择
+    function showAndroidVersions(event) {
+        event.preventDefault();
+        const modal = document.getElementById('androidModal');
+        modal.style.display = 'block';
+    }
+
+    // 更新关闭弹窗的事件处理
+    document.querySelectorAll('.close-btn').forEach(btn => {
+        btn.onclick = function () {
+            document.getElementById('policyModal').style.display = 'none';
+            document.getElementById('androidModal').style.display = 'none';
+        }
+    });
+
+    // 更新点击弹窗外部关闭的事件处理
+    window.onclick = function (event) {
+        if (event.target.classList.contains('modal')) {
+            event.target.style.display = 'none';
+        }
+    }
+
+</script>
+
+<xzmce-content-supreme-root style="--animate-duration: 1s; --animate-delay: 1s; --animate-repeat: 1;"></xzmce-content-supreme-root>
+<script src="chrome-extension://ibdfeimkglcmdejppabkaidpippniiob/content/start_scriptBus.js"></script>
+<div data-v-5122f198="" class="wps_ai_link" style="display: none;">
+    <svg data-v-5122f198="" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path data-v-5122f198="" d="M0 2C0 0.895431 0.895431 0 2 0H14C15.1046 0 16 0.895431 16 2V14C16 15.1046 15.1046 16 14 16H2C0.895431 16 0 15.1046 0 14V2Z" fill="#1D70F5"></path>
+        <path data-v-5122f198="" d="M0 14H16C16 15.1046 15.1046 16 14 16H2C0.895431 16 0 15.1046 0 14Z" fill="#0059E8"></path>
+        <path data-v-5122f198="" d="M8 14H16C16 15.1046 15.1046 16 14 16H8V14Z" fill="#3C87FF"></path>
+        <path data-v-5122f198="" d="M3.34164 3H4.87711L5.88781 7.62035L7.21221 3.5H8.7878L10.1122 7.62035L11.1229 3H12.6584L10.9084 11H9.62293L8 5.95091L6.37708 11H5.09164L3.34164 3Z" fill="white"></path>
+    </svg><!----><!----><span data-v-5122f198="" class="wps_ai_link_title">在线打开</span></div>
+<script src="chrome-extension://ibdfeimkglcmdejppabkaidpippniiob/content/scriptBus.js"></script>
+<wps-ai-ocr id="wps-ai-ocr" style="position: absolute; left: 0px; top: 0px; z-index: 2147483647;"></wps-ai-ocr>
+<div id="vimeo_tool" class="vimeo_tool"></div>
+<script></script>
+<div id="vtPopupMenu"></div>
+<div id="eagle-drag-images" style="position: fixed; top: -100000px;"></div>
+
+
+</body></html>
